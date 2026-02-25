@@ -1,0 +1,56 @@
+[23-Feb-2026 11:14:00 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_01_23_093859_create_taxpayers_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_01_23_093859_create_taxpayers_table.php on line 7
+[23-Feb-2026 11:14:02 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000000_create_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000000_create_users_table.php on line 7
+[23-Feb-2026 11:14:03 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000001_create_cache_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000001_create_cache_table.php on line 7
+[23-Feb-2026 11:14:20 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000002_create_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000002_create_jobs_table.php on line 7
+[23-Feb-2026 11:14:32 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_093856_create_invoice_items_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_093856_create_invoice_items_table.php on line 7
+[23-Feb-2026 11:15:06 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_01_23_093859_create_taxpayers_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_01_23_093859_create_taxpayers_table.php on line 7
+[23-Feb-2026 11:15:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000001_create_cache_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000001_create_cache_table.php on line 7
+[23-Feb-2026 11:15:13 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000000_create_users_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000000_create_users_table.php on line 7
+[23-Feb-2026 11:15:30 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000002_create_jobs_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/0001_01_01_000002_create_jobs_table.php on line 7
+[23-Feb-2026 11:16:07 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_094705_create_personal_access_tokens_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_094705_create_personal_access_tokens_table.php on line 7
+[23-Feb-2026 11:16:09 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_093856_create_invoice_items_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_093856_create_invoice_items_table.php on line 7
+[23-Feb-2026 11:17:08 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_093855_create_invoices_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_093855_create_invoices_table.php on line 7
+[23-Feb-2026 11:17:13 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_094705_create_personal_access_tokens_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_094705_create_personal_access_tokens_table.php on line 7
+[23-Feb-2026 11:18:13 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Database\Migrations\Migration" not found in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_093855_create_invoices_table.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/database/migrations/2026_02_23_093855_create_invoices_table.php on line 7

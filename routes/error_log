@@ -1,0 +1,24 @@
+[23-Feb-2026 10:47:22 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/fazan/public_html/invoice-api.faz-an.com/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/routes/web.php on line 5
+[23-Feb-2026 10:47:24 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/fazan/public_html/invoice-api.faz-an.com/routes/api.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/routes/api.php on line 7
+[23-Feb-2026 10:48:53 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/fazan/public_html/invoice-api.faz-an.com/routes/api.php:7
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/routes/api.php on line 7
+[23-Feb-2026 10:48:55 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Route" not found in /home/fazan/public_html/invoice-api.faz-an.com/routes/web.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/routes/web.php on line 5
+[23-Feb-2026 10:52:52 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/fazan/public_html/invoice-api.faz-an.com/routes/console.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/routes/console.php on line 6
+[23-Feb-2026 10:54:44 UTC] PHP Fatal error:  Uncaught Error: Class "Illuminate\Support\Facades\Artisan" not found in /home/fazan/public_html/invoice-api.faz-an.com/routes/console.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/fazan/public_html/invoice-api.faz-an.com/routes/console.php on line 6
