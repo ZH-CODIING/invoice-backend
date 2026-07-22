@@ -18,9 +18,10 @@ class InvoiceController extends Controller
         $validated = $request->validate([
             'taxpayer_id'                   => 'required|exists:taxpayers,id',
             'invoice_type'                  => 'required|in:388,383,381,382',
+            'invoice_subtype'                => 'required|in:standard,simplified',
             'invoice_date'                  => 'required|date_format:Y-m-d H:i:s',
             'due_date'                      => 'nullable|date_format:Y-m-d H:i:s|after:invoice_date',
-            'customer_vat_number'           => 'nullable|regex:/^\d{15}$/',
+            'customer_vat_number'           => 'nullable|required_if:invoice_subtype,standard|regex:/^\d{15}$/',
             'customer_name'                 => 'required|string|max:255',
             'customer_email'                => 'nullable|email',
             'customer_phone'                => 'nullable|string',
@@ -56,6 +57,7 @@ class InvoiceController extends Controller
                 'taxpayer_id'              => $validated['taxpayer_id'],
                 'invoice_number'           => $invoice_number,
                 'invoice_type'             => $validated['invoice_type'],
+                'invoice_subtype'          => $validated['invoice_subtype'],
                 'invoice_date'             => $validated['invoice_date'],
                 'due_date'                 => $validated['due_date'] ?? null,
                 'subtotal'                 => $subtotal,
@@ -128,7 +130,9 @@ class InvoiceController extends Controller
         $validated = $request->validate([
             'invoice_date'             => 'date_format:Y-m-d H:i:s',
             'due_date'                 => 'nullable|date_format:Y-m-d H:i:s',
+            'invoice_subtype'          => 'in:standard,simplified',
             'customer_name'            => 'string|max:255',
+            'customer_vat_number'      => 'nullable|regex:/^\d{15}$/',
             'customer_email'           => 'nullable|email',
             'customer_phone'           => 'nullable|string',
             'customer_city'            => 'nullable|string|max:100',
@@ -146,6 +150,11 @@ class InvoiceController extends Controller
         return DB::transaction(function () use ($invoice, $validated) {
             // نُحدِّث الحقول الأساسية فقط (بدون items)
             $invoice->update(collect($validated)->except('items')->toArray());
+
+            // ── لو اتغيّر رقم المشتري الضريبي ولسه الفاتورة simplified، نرقّيها standard تلقائياً ──
+            if (!empty($validated['customer_vat_number']) && $invoice->invoice_subtype === 'simplified') {
+                $invoice->update(['invoice_subtype' => 'standard']);
+            }
 
             if (isset($validated['items'])) {
                 $invoice->items()->delete();
@@ -284,6 +293,10 @@ public function submit(Request $request, $id): JsonResponse
             $query->where('status', $request->status);
         }
 
+        if ($request->filled('invoice_subtype')) {
+            $query->where('invoice_subtype', $request->invoice_subtype);
+        }
+
         if ($request->filled('from_date') && $request->filled('to_date')) {
             $query->whereBetween('invoice_date', [
                 $request->from_date . ' 00:00:00',
@@ -339,6 +352,11 @@ public function submit(Request $request, $id): JsonResponse
      * يُولِّد QR Code بتنسيق TLV المطلوب من هيئة الزكاة (ZATCA)
      * ثم يُرمِّزه بـ Base64 ويحفظه في قاعدة البيانات.
      *
+     * ملاحظة هامة: هذا التنسيق (تاغات 1-6) متوافق مع Phase 1 فقط.
+     * للتوافق مع Phase 2 لازم إضافة Tag 7 (ECDSA signature)، Tag 8
+     * (ECDSA public key)، و Tag 9 (CA signature) بعد إتمام عملية
+     * الـ Onboarding والحصول على شهادة الـ Compliance CSID من ZATCA.
+     *
      * التاغات المطلوبة:
      *   01 - اسم المنشأة
      *   02 - رقم التسجيل الضريبي
@@ -381,10 +399,15 @@ public function submit(Request $request, $id): JsonResponse
     $xml->addChild('cbc:UUID', $invoice->uuid);
     $xml->addChild('cbc:IssueDate', $issueDate);
     $xml->addChild('cbc:IssueTime', $issueTime);
-    
-    // نوع الفاتورة: 388 (فاتورة ضريبية)، والـ Name يحدد هل هي مبسطة (0200000) أم عادية
+
+    // نوع الفاتورة: الكود الرقمي (388/383/381/382) + الـ name attribute
+    // اللي بيحدد لـ ZATCA هل هي عادية (0100000) أم مبسطة (0200000)،
+    // بناءً على invoice_subtype المخزّن فعلياً بدل ما تكون ثابتة دايماً.
     $invoiceType = $xml->addChild('cbc:InvoiceTypeCode', $invoice->invoice_type);
-    $invoiceType->addAttribute('name', '0100000'); // تعدل حسب النوع (مبسطة/عادية)
+    $invoiceType->addAttribute(
+        'name',
+        $invoice->invoice_subtype === 'simplified' ? '0200000' : '0100000'
+    );
 
     $xml->addChild('cbc:DocumentCurrencyCode', 'SAR');
     $xml->addChild('cbc:TaxCurrencyCode', 'SAR');
@@ -441,13 +464,14 @@ public function submit(Request $request, $id): JsonResponse
     private function formatInvoiceResponse(Invoice $invoice): array
     {
         return [
-            'id'             => $invoice->id,
-            'invoice_number' => $invoice->invoice_number,
-            'uuid'           => $invoice->uuid,
-            'invoice_type'   => $invoice->invoice_type,
-            'status'         => $invoice->status,
-            'invoice_date'   => $invoice->invoice_date->format('Y-m-d H:i:s'),
-            'due_date'       => $invoice->due_date?->format('Y-m-d H:i:s'),
+            'id'              => $invoice->id,
+            'invoice_number'  => $invoice->invoice_number,
+            'uuid'            => $invoice->uuid,
+            'invoice_type'    => $invoice->invoice_type,
+            'invoice_subtype' => $invoice->invoice_subtype,
+            'status'          => $invoice->status,
+            'invoice_date'    => $invoice->invoice_date->format('Y-m-d H:i:s'),
+            'due_date'        => $invoice->due_date?->format('Y-m-d H:i:s'),
 
             'taxpayer' => [
                 'id'                      => $invoice->taxpayer->id,
